@@ -5,6 +5,7 @@ import { SectionTag } from '../../shared/components/SectionTag'
 import { buttonClass } from '../../shared/components/buttonStyles'
 import { site } from '../../shared/site'
 import { texts } from '../../shared/texts'
+import { ThemeSwitcher } from './ThemeSwitcher'
 
 const pageLinks = [
   { to: '/', label: texts.nav.home },
@@ -72,6 +73,7 @@ export function Footer() {
               </a>
             </li>
           </ul>
+          <ThemeSwitcher />
           <small className="mono">{texts.footer.trademarks}</small>
         </div>
       </footer>

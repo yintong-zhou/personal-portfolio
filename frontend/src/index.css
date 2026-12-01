@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './design.css';
+@import './theme.css';
 
 html:has(dialog.cv-dialog[open]) {
   overflow: hidden;

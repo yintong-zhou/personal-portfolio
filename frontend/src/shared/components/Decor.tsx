@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { SeasonDecor } from './SeasonDecor'
 
 // Decorative building blocks of the ink and paper design. Everything here is aria-hidden.
 
@@ -32,16 +33,21 @@ const leafAngles = [
   [200, 226],
 ]
 
+// Snow shapes are always rendered; theme.css shows them in winter only (.snow).
+const snowStyle = { fill: '#fff', stroke: 'var(--color-foreground)', strokeWidth: 1.5, strokeLinejoin: 'round' } as const
+
 function Leaf({ x, y, angle }: { x: number; y: number; angle: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${angle})`}>
       <path
         d="M0 0C18 -16 52 -16 76 0C52 14 18 14 0 0Z"
-        fill="var(--color-accent-light)"
+        style={{ fill: 'var(--leaf)' }}
         stroke="var(--color-foreground)"
         strokeWidth="2.5"
       />
       <path d="M4 0H64" stroke="var(--color-foreground)" strokeWidth="1.5" />
+      {/* Leaves pointing left are rotated past 90deg: flip the cap so it stays on top. */}
+      <path className="snow" d="M15 -9C24 -17.5 48 -17.5 57 -9C50 -8 44 -11 38 -8C32 -11 24 -8 15 -9Z" style={snowStyle} transform={angle > 90 ? 'scale(1 -1)' : undefined} />
     </g>
   )
 }
@@ -61,8 +67,13 @@ export function Bamboo({ group, className = '', style }: { group: keyof typeof b
         const h = 1000 - s.top
         return (
           <g key={s.x}>
-            <rect x={s.x} y={s.top} width={s.w} height={h} rx={s.w / 2} fill="var(--color-accent)" stroke="var(--color-foreground)" strokeWidth="3" />
-            <rect x={s.x + s.w * 0.18} y={s.top + 8} width={s.w * 0.16} height={h - 16} rx={s.w * 0.08} fill="var(--color-accent-light)" opacity=".55" />
+            <rect x={s.x} y={s.top} width={s.w} height={h} rx={s.w / 2} style={{ fill: 'var(--stalk)' }} stroke="var(--color-foreground)" strokeWidth="3" />
+            <rect x={s.x + s.w * 0.18} y={s.top + 8} width={s.w * 0.16} height={h - 16} rx={s.w * 0.08} style={{ fill: 'var(--stalk-hi)' }} opacity=".55" />
+            <path
+              className="snow"
+              d={`M${s.x - 1} ${s.top + s.w * 0.55}C${s.x - 2} ${s.top - s.w * 0.35} ${s.x + s.w + 2} ${s.top - s.w * 0.35} ${s.x + s.w + 1} ${s.top + s.w * 0.55}C${s.x + s.w * 0.8} ${s.top + s.w * 0.4} ${s.x + s.w * 0.6} ${s.top + s.w * 0.7} ${cx} ${s.top + s.w * 0.5}C${s.x + s.w * 0.4} ${s.top + s.w * 0.7} ${s.x + s.w * 0.2} ${s.top + s.w * 0.4} ${s.x - 1} ${s.top + s.w * 0.55}Z`}
+              style={snowStyle}
+            />
             {Array.from({ length: s.nodes }, (_, i) => {
               const y = s.top + s.first + i * s.step
               const [a, b] = leafAngles[i % 2]
@@ -71,6 +82,7 @@ export function Bamboo({ group, className = '', style }: { group: keyof typeof b
                   <rect x={cx - (s.w + 10) / 2} y={y} width={s.w + 10} height="10" rx="4" fill="var(--color-foreground)" />
                   <Leaf x={cx} y={y + 5} angle={a} />
                   <Leaf x={cx} y={y + 5} angle={b} />
+                  <path className="snow" d={`M${cx - (s.w + 10) / 2 + 1} ${y}C${cx - (s.w + 10) / 2 + 3} ${y - 9} ${cx + (s.w + 10) / 2 - 3} ${y - 9} ${cx + (s.w + 10) / 2 - 1} ${y}Z`} style={snowStyle} />
                 </g>
               )
             })}
@@ -125,30 +137,7 @@ export function Cloud({ className = '', style }: { className?: string; style?: C
   )
 }
 
-function Leaves() {
-  const leaves = [
-    { left: '14%', delay: 0, dur: 11, dx: -80 },
-    { left: '38%', delay: 3, dur: 13, dx: 120 },
-    { left: '56%', delay: 6, dur: 10, dx: -60 },
-    { left: '74%', delay: 2, dur: 14, dx: 100 },
-    { left: '88%', delay: 8, dur: 12, dx: -120 },
-    { left: '26%', delay: 5, dur: 15, dx: 80 },
-  ]
-  return leaves.map((l) => (
-    <span
-      key={l.left}
-      className="leaf deco"
-      aria-hidden="true"
-      style={{ top: 0, left: l.left, animationDelay: `${l.delay}s`, animationDuration: `${l.dur}s`, '--dx': `${l.dx}px` } as CSSProperties}
-    >
-      <svg aria-hidden="true" focusable="false" width="34" height="18" viewBox="0 0 76 30">
-        <path d="M0 15C18 -1 52 -1 76 15C52 29 18 29 0 15Z" fill="var(--color-accent-light)" stroke="var(--color-foreground)" strokeWidth="3" />
-      </svg>
-    </span>
-  ))
-}
-
-// The scene behind every page head: moon, ink-wash mountains, clouds, bamboo, falling leaves, brush text and a seal.
+// The scene behind every page head: moon, ink-wash mountains, clouds, bamboo, brush text, a seal and the seasonal layer.
 export function HeroBackdrop({ vertical, seal }: { vertical: string; seal: string }) {
   return (
     <>
@@ -158,9 +147,9 @@ export function HeroBackdrop({ vertical, seal }: { vertical: string; seal: strin
         <i className="ring-in spin-r" />
       </div>
       <svg className="mountains deco" aria-hidden="true" focusable="false" viewBox="0 0 1440 260" preserveAspectRatio="none">
-        <path d="M0 170L110 110L210 150L350 60L470 140L620 90L760 165L900 70L1040 140L1200 60L1320 130L1440 100V260H0Z" fill="rgba(9,9,11,.06)" />
-        <path d="M0 210C120 150 200 190 320 140C440 90 520 190 660 170C800 150 880 80 1000 130C1120 180 1240 120 1440 190V260H0Z" fill="rgba(0,117,90,.10)" />
-        <path d="M0 240C160 200 280 230 420 205C580 180 700 240 880 220C1060 200 1220 230 1440 215V260H0Z" fill="rgba(0,117,90,.16)" />
+        <path d="M0 170L110 110L210 150L350 60L470 140L620 90L760 165L900 70L1040 140L1200 60L1320 130L1440 100V260H0Z" style={{ fill: 'var(--m1)' }} />
+        <path d="M0 210C120 150 200 190 320 140C440 90 520 190 660 170C800 150 880 80 1000 130C1120 180 1240 120 1440 190V260H0Z" style={{ fill: 'var(--m2)' }} />
+        <path d="M0 240C160 200 280 230 420 205C580 180 700 240 880 220C1060 200 1220 230 1440 215V260H0Z" style={{ fill: 'var(--m3)' }} />
       </svg>
       <Cloud style={{ top: '24%', opacity: 0.9 }} />
       <Cloud style={{ top: '62%', animationDuration: '120s', animationDelay: '-50s', transform: 'scale(.7)' }} />
@@ -174,7 +163,7 @@ export function HeroBackdrop({ vertical, seal }: { vertical: string; seal: strin
           <Bamboo group="small" />
         </div>
       </div>
-      <Leaves />
+      <SeasonDecor />
       <span className="zh bob deco vtext" lang="zh-Hans" aria-hidden="true">
         {vertical}
       </span>

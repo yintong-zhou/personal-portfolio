@@ -11,7 +11,6 @@ it('shows the owner, the pages and the contact link in the navigation', () => {
   expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
   expect(nav.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact')
   expect(nav.queryByRole('link', { name: 'CV' })).not.toBeInTheDocument()
-  expect(screen.getByRole('banner')).toHaveTextContent('Yintong Zhou')
   expect(within(screen.getByRole('banner')).getByRole('link', { name: 'Yintong Zhou' })).toHaveAttribute('href', '/')
 })
 
