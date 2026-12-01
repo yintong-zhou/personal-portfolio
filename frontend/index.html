@@ -9,6 +9,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yintong Zhou</title>
     <meta name="description" content="For over 8 years I've been building enterprise web applications with C#, ASP.NET and Oracle, used every day by thousands of people." />
+    <script>
+      // Seasonal theme before first paint. Keep in sync with src/shared/theme.ts (theme.test.ts checks every day).
+      (function () {
+        try {
+          var themes = ['spring', 'summer', 'autumn', 'halloween', 'winter', 'off'], t = null, stored = null
+          try { stored = localStorage.getItem('theme-pref') } catch (e) {}
+          if (themes.indexOf(stored) > -1) t = stored
+          if (!t) {
+            var q = new URLSearchParams(location.search).get('theme')
+            if (themes.indexOf(q) > -1) t = q
+          }
+          if (!t) {
+            var n = new Date(), m = n.getMonth() + 1, d = n.getDate()
+            t = (m === 10 && d >= 15) || (m === 11 && d <= 2) ? 'halloween'
+              : (m === 9 && d >= 24) || m === 10 || m === 11 ? 'autumn'
+              : m === 12 || m === 1 || m === 2 ? 'winter'
+              : m >= 6 && m <= 9 ? 'summer' : 'spring'
+          }
+          document.documentElement.setAttribute('data-theme', t)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

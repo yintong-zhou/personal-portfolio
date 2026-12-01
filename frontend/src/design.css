@@ -305,9 +305,9 @@ button:focus-visible {
   border: var(--ink);
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--color-accent-light) 55%, transparent),
-    color-mix(in srgb, var(--color-accent-light) 25%, transparent) 60%,
-    color-mix(in srgb, var(--color-accent-light) 8%, transparent)
+    var(--glow1),
+    var(--glow2) 60%,
+    var(--glow3)
   );
 }
 .moon .ring {
@@ -1289,19 +1289,6 @@ a.cc:hover .ra {
     transform: rotate(1.8deg);
   }
 }
-@keyframes fall {
-  0% {
-    transform: translate(0, -60px) rotate(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--dx, 120px), 960px) rotate(560deg);
-    opacity: 0;
-  }
-}
 @keyframes cloud {
   from {
     transform: translateX(-320px);
@@ -1430,9 +1417,6 @@ a.cc:hover .ra {
   .sway.b {
     animation-duration: 8s;
     animation-delay: -3s;
-  }
-  .leaf {
-    animation: fall 11s linear infinite;
   }
   .cloud {
     animation: cloud 80s linear infinite;

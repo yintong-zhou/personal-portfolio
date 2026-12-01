@@ -108,6 +108,12 @@ export const texts = {
     continued: 'To be continued',
     trademarks: 'Product names and logos are trademarks of their owners.',
   },
+  theme: {
+    label: 'Seasonal theme:',
+    auto: '(auto, by date)',
+    preview: '(preview)',
+    names: { auto: 'Auto', spring: 'Spring', summer: 'Summer', autumn: 'Autumn', halloween: 'Halloween', winter: 'Winter', off: 'Off' },
+  },
   notFound: { title: 'Page not found', back: 'Back to home' },
   errors: { load: 'Could not load this content. Try again later.' },
 } as const

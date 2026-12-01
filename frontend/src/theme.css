@@ -1,0 +1,250 @@
+/* Seasonal themes -------------------------------------------------------------
+   <html data-theme="spring|summer|autumn|halloween|winter|off"> is set before first paint (index.html) and by the
+   footer switcher (src/shared/theme.ts). Only decoration changes: moon glow, ink-wash mountains, bamboo leaves,
+   particles and extras. Seasonal colours never touch text, buttons, links, control borders or the logo.
+   The :root values are the base look (= summer and off). */
+:root {
+  --glow1: rgba(95, 211, 176, 0.55);
+  --glow2: rgba(95, 211, 176, 0.25);
+  --glow3: rgba(95, 211, 176, 0.08);
+  --m1: rgba(9, 9, 11, 0.06);
+  --m2: rgba(0, 117, 90, 0.1);
+  --m3: rgba(0, 117, 90, 0.16);
+  --leaf: #5fd3b0;
+}
+[data-theme='spring'] {
+  --glow1: rgba(255, 183, 205, 0.7);
+  --glow2: rgba(255, 183, 205, 0.32);
+  --glow3: rgba(255, 183, 205, 0.1);
+  --m2: rgba(214, 96, 140, 0.1);
+  --m3: rgba(214, 96, 140, 0.15);
+}
+[data-theme='autumn'] {
+  --glow1: rgba(255, 176, 102, 0.65);
+  --glow2: rgba(255, 176, 102, 0.3);
+  --glow3: rgba(255, 176, 102, 0.1);
+  --m2: rgba(200, 110, 40, 0.12);
+  --m3: rgba(200, 110, 40, 0.18);
+  --leaf: #f2a65a;
+}
+[data-theme='halloween'] {
+  --glow1: rgba(255, 138, 31, 0.7);
+  --glow2: rgba(255, 138, 31, 0.32);
+  --glow3: rgba(255, 138, 31, 0.1);
+  --m1: rgba(60, 20, 90, 0.12);
+  --m2: rgba(90, 40, 130, 0.14);
+  --m3: rgba(90, 40, 130, 0.22);
+  --leaf: #ffb454;
+}
+[data-theme='winter'] {
+  --glow1: rgba(150, 200, 255, 0.6);
+  --glow2: rgba(150, 200, 255, 0.28);
+  --glow3: rgba(150, 200, 255, 0.08);
+  --m1: rgba(120, 160, 210, 0.14);
+  --m2: rgba(120, 170, 220, 0.18);
+  --m3: rgba(130, 170, 220, 0.28);
+}
+
+/* Particles ---------------------------------------------------------------------
+   SeasonDecor renders every set; only the one for the active theme is displayed (none for "off").
+   Hidden entirely under reduced motion: particles never sit frozen. */
+.ptcs,
+.ptc-set,
+.spider,
+.pumpkin,
+.drift,
+.snow {
+  display: none;
+}
+.ptcs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-theme='spring'] .ptc-set.spring,
+[data-theme='summer'] .ptc-set.summer,
+[data-theme='autumn'] .ptc-set.autumn,
+[data-theme='halloween'] .ptc-set.halloween,
+[data-theme='winter'] .ptc-set.winter {
+  display: block;
+}
+.ptc {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  opacity: 0;
+  border: 1.5px solid #09090b;
+}
+.ptc-set.spring .ptc {
+  height: calc(var(--s) * 0.8);
+  border-radius: 100% 0 100% 0;
+  background: #ffc2d4;
+}
+.ptc-set.summer .ptc {
+  border: 0;
+  border-radius: 50%;
+  background: #ffe680;
+  box-shadow: 0 0 10px 3px rgba(255, 214, 90, 0.85);
+}
+.ptc-set.autumn .ptc {
+  border-radius: 0 100% 0 100%;
+  background: #e8883a;
+}
+.ptc-set.halloween .ptc {
+  border-radius: 50%;
+  background: #ff8a1f;
+}
+.ptc-set.halloween .ptc.bat {
+  width: calc(var(--s) * 2.2);
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ptc.bat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ptc-set.winter .ptc {
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Extras ------------------------------------------------------------------------ */
+[data-theme='winter'] .snow {
+  display: inline;
+}
+[data-theme='winter'] .drift {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  pointer-events: none;
+}
+[data-theme='halloween'] .spider {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 36%;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+[data-theme='halloween'] .pumpkin {
+  display: block;
+  position: absolute;
+  left: clamp(8px, 4vw, 64px);
+  bottom: 36px;
+  pointer-events: none;
+}
+.pumpkin svg {
+  width: 104px;
+  height: auto;
+}
+.spider svg,
+.pumpkin svg {
+  display: block;
+}
+
+@media (width < 700px) {
+  [data-theme='halloween'] .spider {
+    left: 70%;
+  }
+  [data-theme='halloween'] .pumpkin {
+    bottom: 24px;
+  }
+  .pumpkin svg {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ptcs {
+    display: block;
+  }
+  .ptc {
+    animation: pfall var(--dur) linear var(--delay) infinite;
+  }
+  [data-theme='summer'] .ptc {
+    animation-name: pfloat;
+  }
+  [data-theme='halloween'] .spider {
+    animation: swing 2.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes pfall {
+  0% {
+    transform: translate(0, -60px) rotate(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), 980px) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+@keyframes pfloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.15;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--dx), -26px);
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.3;
+  }
+}
+@keyframes swing {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* Footer switcher (dark band) ------------------------------------------------------ */
+.foot .theme-switch {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  order: 2;
+}
+.theme-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.theme-btn {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.theme-btn[aria-pressed='true'] {
+  background: #00755a;
+}
+.theme-btn:focus-visible {
+  outline: 3px solid #5fd3b0;
+  outline-offset: 3px;
+}

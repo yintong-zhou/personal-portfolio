@@ -12,9 +12,8 @@ export function Header() {
     <header className="site-header">
       <div className="prog" aria-hidden="true" />
       <nav className="bar" aria-label="Main">
-        <Link to="/" viewTransition className="nl brand-link">
+        <Link to="/" viewTransition className="nl brand-link" aria-label={texts.owner.name}>
           <img className="brand-mark" src="/brand/logos/svg/yintong-mark-jade.svg" alt="" width="28" height="28" />
-          {texts.owner.name}
         </Link>
         {links.map((l) => (
           <NavLink key={l.to} to={l.to} end={l.end} viewTransition className="nl">
