@@ -68,8 +68,8 @@ export function AboutPage() {
       <section style={{ padding: '120px 0 150px' }}>
         <Container>
           <div className="profile">
-            <div style={{ position: 'sticky', top: 120 }}>
-              <div className="portrait wp" aria-hidden="true">
+            <div className="profile-aside">
+              <div className="portrait rv" aria-hidden="true">
                 <div className="lattice" style={{ position: 'absolute', inset: 0, opacity: 0.14 }} />
                 <div className="disc" />
                 <div style={{ position: 'absolute', right: '-6%', bottom: 0, height: '100%', width: '46%' }}>

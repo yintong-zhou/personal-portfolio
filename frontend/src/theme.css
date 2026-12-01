@@ -11,6 +11,8 @@
   --m2: rgba(0, 117, 90, 0.1);
   --m3: rgba(0, 117, 90, 0.16);
   --leaf: #5fd3b0;
+  --stalk: #00755a; /* bamboo canes and their highlight: decoration only */
+  --stalk-hi: #5fd3b0;
 }
 [data-theme='spring'] {
   --glow1: rgba(255, 183, 205, 0.7);
@@ -34,7 +36,9 @@
   --m1: rgba(60, 20, 90, 0.12);
   --m2: rgba(90, 40, 130, 0.14);
   --m3: rgba(90, 40, 130, 0.22);
-  --leaf: #ffb454;
+  --leaf: #d0642a;
+  --stalk: #3f5a55;
+  --stalk-hi: #9fc2b6;
 }
 [data-theme='winter'] {
   --glow1: rgba(150, 200, 255, 0.6);
@@ -50,8 +54,8 @@
    Hidden entirely under reduced motion: particles never sit frozen. */
 .ptcs,
 .ptc-set,
-.spider,
-.pumpkin,
+.hangings,
+.jiangshi,
 .drift,
 .snow {
   display: none;
@@ -93,21 +97,27 @@
   border-radius: 0 100% 0 100%;
   background: #e8883a;
 }
+/* Halloween = ghost festival: joss paper money falls, ghost fire floats (every 3rd item). */
 .ptc-set.halloween .ptc {
-  border-radius: 50%;
-  background: #ff8a1f;
+  height: calc(var(--s) * 1.25);
+  background: #f2d16b;
 }
-.ptc-set.halloween .ptc.bat {
-  width: calc(var(--s) * 2.2);
-  height: auto;
-  border: 0;
-  border-radius: 0;
-  background: none;
+.ptc-set.halloween .ptc::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border: 1.5px solid #09090b;
 }
-.ptc.bat svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.ptc-set.halloween .ptc.wisp {
+  width: calc(var(--s) * 0.7);
+  height: calc(var(--s) * 0.7);
+  border-radius: 0 50% 50% 50%;
+  background: #6ee7c8;
+  box-shadow: 0 0 10px 3px rgba(80, 230, 200, 0.8);
+  rotate: 45deg; /* a separate property, so the float keyframes (transform) leave it alone */
+}
+.ptc-set.halloween .ptc.wisp::after {
+  content: none;
 }
 .ptc-set.winter .ptc {
   border-radius: 50%;
@@ -127,39 +137,64 @@
   height: 70px;
   pointer-events: none;
 }
-[data-theme='halloween'] .spider {
+[data-theme='halloween'] .hangings {
   display: block;
   position: absolute;
-  top: 0;
-  left: 36%;
-  transform-origin: 50% 0;
+  inset: 0;
   pointer-events: none;
 }
-[data-theme='halloween'] .pumpkin {
+.hang {
+  position: absolute;
+  top: 0;
+  transform-origin: 50% 0;
+}
+.hang .cord {
+  display: block;
+  width: 2px;
+  margin: 0 auto;
+  background: #09090b;
+}
+.hang i:not(.cord) {
+  display: block;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.hang .lantern {
+  width: 56px;
+  height: 86px;
+  background-image: url('./assets/halloween/lantern.svg');
+}
+.hang .talisman {
+  width: 30px;
+  height: 82px;
+  margin: 0 auto;
+  background-image: url('./assets/halloween/talisman.svg');
+}
+[data-theme='halloween'] .jiangshi {
   display: block;
   position: absolute;
   left: clamp(8px, 4vw, 64px);
-  bottom: 36px;
+  bottom: 16px;
   pointer-events: none;
 }
-.pumpkin svg {
-  width: 104px;
-  height: auto;
-}
-.spider svg,
-.pumpkin svg {
+.jiangshi .hop {
   display: block;
+  width: 124px;
+  height: 173px;
+  background: url('./assets/halloween/jiangshi.svg') center / 100% 100% no-repeat;
 }
 
 @media (width < 700px) {
-  [data-theme='halloween'] .spider {
-    left: 70%;
+  .hang:nth-child(1),
+  .hang:nth-child(4) {
+    display: none;
   }
-  [data-theme='halloween'] .pumpkin {
+  [data-theme='halloween'] .jiangshi {
     bottom: 24px;
   }
-  .pumpkin svg {
-    width: 64px;
+  .jiangshi .hop {
+    width: 70px;
+    height: 98px;
   }
 }
 
@@ -173,8 +208,14 @@
   [data-theme='summer'] .ptc {
     animation-name: pfloat;
   }
-  [data-theme='halloween'] .spider {
-    animation: swing 2.6s ease-in-out infinite alternate;
+  [data-theme='halloween'] .ptc.wisp {
+    animation-name: pfloat;
+  }
+  .hang {
+    animation: swing var(--dur) ease-in-out var(--delay) infinite alternate;
+  }
+  .hop {
+    animation: hop 1.6s cubic-bezier(0.3, 0, 0.4, 1) infinite;
   }
 }
 @keyframes pfall {
@@ -247,4 +288,14 @@
 .theme-btn:focus-visible {
   outline: 3px solid #5fd3b0;
   outline-offset: 3px;
+}
+@keyframes hop {
+  0%,
+  45%,
+  100% {
+    transform: translateY(0);
+  }
+  22% {
+    transform: translateY(-26px);
+  }
 }

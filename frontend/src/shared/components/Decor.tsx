@@ -67,8 +67,8 @@ export function Bamboo({ group, className = '', style }: { group: keyof typeof b
         const h = 1000 - s.top
         return (
           <g key={s.x}>
-            <rect x={s.x} y={s.top} width={s.w} height={h} rx={s.w / 2} fill="var(--color-accent)" stroke="var(--color-foreground)" strokeWidth="3" />
-            <rect x={s.x + s.w * 0.18} y={s.top + 8} width={s.w * 0.16} height={h - 16} rx={s.w * 0.08} fill="var(--color-accent-light)" opacity=".55" />
+            <rect x={s.x} y={s.top} width={s.w} height={h} rx={s.w / 2} style={{ fill: 'var(--stalk)' }} stroke="var(--color-foreground)" strokeWidth="3" />
+            <rect x={s.x + s.w * 0.18} y={s.top + 8} width={s.w * 0.16} height={h - 16} rx={s.w * 0.08} style={{ fill: 'var(--stalk-hi)' }} opacity=".55" />
             <path
               className="snow"
               d={`M${s.x - 1} ${s.top + s.w * 0.55}C${s.x - 2} ${s.top - s.w * 0.35} ${s.x + s.w + 2} ${s.top - s.w * 0.35} ${s.x + s.w + 1} ${s.top + s.w * 0.55}C${s.x + s.w * 0.8} ${s.top + s.w * 0.4} ${s.x + s.w * 0.6} ${s.top + s.w * 0.7} ${cx} ${s.top + s.w * 0.5}C${s.x + s.w * 0.4} ${s.top + s.w * 0.7} ${s.x + s.w * 0.2} ${s.top + s.w * 0.4} ${s.x - 1} ${s.top + s.w * 0.55}Z`}
