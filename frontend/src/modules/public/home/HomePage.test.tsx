@@ -21,9 +21,9 @@ it('explains the stack with readable tool names and five brand marks', () => {
   const diagram = screen.getByRole('figure', { name: texts.home.stack.summary })
   for (const name of [
     'Frontend',
-    texts.home.stack.frontEnd.detail,
+    ...texts.home.stack.frontEnd.detail.split(', '),
     'Backend',
-    'C#, ASP.NET MVC, Web API',
+    ...texts.home.stack.backend.detail.split(', '),
     'Oracle',
     'SQL Server',
     'PostgreSQL',
@@ -37,27 +37,24 @@ it('explains the stack with readable tool names and five brand marks', () => {
   expect(heading.compareDocumentPosition(diagram) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
 
-it('previews at most three projects and links to the full list', async () => {
+it('lists the four most recent projects as rows that open the repository', async () => {
   const third = { ...full, slug: 'third', title: 'Third project', siteUrl: null, repoUrl: 'https://github.com/example/third' }
   const fourth = { ...full, slug: 'fourth', title: 'Fourth project', siteUrl: 'https://fourth.example.com/' }
-  const projects = [full, bare, third, fourth]
-  vi.spyOn(publicApi, 'getProjects').mockResolvedValue(projects)
+  const fifth = { ...full, slug: 'fifth', title: 'Fifth project' }
+  vi.spyOn(publicApi, 'getProjects').mockResolvedValue([full, bare, third, fourth, fifth])
   renderRoute('/')
-  expect(await screen.findAllByRole('article')).toHaveLength(3)
-  expect(screen.getByRole('link', { name: texts.home.previewAll })).toHaveAttribute('href', '/projects')
-  // Cards open the GitHub repository directly: no intermediate page.
-  const preview = screen.getAllByRole('article')
-  expect(within(preview[0]).getByRole('link')).toHaveAttribute('href', full.repoUrl)
-  expect(within(preview[1]).queryByRole('link')).toBeNull()
-  expect(within(preview[2]).getByRole('link')).toHaveAttribute('href', third.repoUrl)
-  expect(screen.queryByText(fourth.title)).not.toBeInTheDocument()
+  const section = (await screen.findByRole('heading', { level: 2, name: texts.home.previewTitle })).closest('section')!
+  const rows = within(section).getAllByRole('listitem')
+  expect(rows).toHaveLength(4)
+  expect(within(rows[0]).getByRole('link')).toHaveAttribute('href', full.repoUrl)
+  expect(within(rows[1]).queryByRole('link')).toBeNull()
+  expect(within(rows[2]).getByRole('link')).toHaveAttribute('href', third.repoUrl)
+  expect(within(section).queryByText(fifth.title)).not.toBeInTheDocument()
+  expect(within(section).getByRole('link', { name: texts.home.previewAll })).toHaveAttribute('href', '/projects')
   expect(document.querySelector('main a[href^="/projects/"]')).toBeNull()
   const sections = screen.getByRole('main').querySelectorAll(':scope > section')
-  expect(sections).toHaveLength(3)
-  expect(within(sections[1] as HTMLElement).getByRole('figure', { name: texts.home.stack.summary })).toBeVisible()
-  expect(
-    within(sections[2] as HTMLElement).getByRole('heading', { level: 2, name: texts.home.previewTitle }),
-  ).toBeVisible()
+  expect(sections).toHaveLength(4)
+  expect(within(sections[2] as HTMLElement).getByRole('figure', { name: texts.home.stack.summary })).toBeVisible()
 })
 
 it('hides the preview section when no project is published', async () => {

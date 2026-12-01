@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-// A list item: tags always sit in a <ul>.
+// A technology or skill chip. It is a list item: chips always sit in a <ul class="chips">.
 export function Tag({ children }: { children: ReactNode }) {
-  return <li className="type-label rounded-full bg-foreground/6 px-3 py-1 wrap-anywhere text-foreground">{children}</li>
+  return <li className="chip">{children}</li>
 }

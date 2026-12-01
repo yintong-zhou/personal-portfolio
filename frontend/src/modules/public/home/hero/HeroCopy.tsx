@@ -1,31 +1,44 @@
-import { ArrowRight } from 'lucide-react'
-import { motion, type MotionStyle } from 'motion/react'
+import { ArrowIcon } from '../../../../shared/components/ArrowIcon'
 import { ButtonLink } from '../../../../shared/components/ButtonLink'
 import { texts } from '../../../../shared/texts'
 
 // What the owner does: title, subtitle and the two actions. Who the owner is lives on the About page.
-export function HeroCopy({
-  styles = {},
-}: {
-  styles?: { title?: MotionStyle; subtitle?: MotionStyle; actions?: MotionStyle }
-}) {
+export function HeroCopy() {
+  const { titleLines, titleHit } = texts.home
   return (
-    <div className="max-sm:text-center">
-      <motion.h1 className="type-display max-w-[24ch] max-sm:mx-auto" style={styles.title}>
-        {texts.home.title}
-      </motion.h1>
-      <motion.p className="type-body-lg mt-6 max-w-[62ch] text-pretty text-muted-foreground max-sm:mx-auto" style={styles.subtitle}>
-        {texts.home.subtitle}
-      </motion.p>
-      <motion.div className="mt-8 flex flex-wrap gap-3 max-sm:justify-center sm:gap-4" style={styles.actions}>
+    <div className="hero-copy">
+      <p className="mono pop" style={{ fontSize: 13 }}>
+        <span className="tag accent">
+          <b>{texts.home.eyebrow}</b>
+        </span>
+      </p>
+      <h1 className="h-hero" aria-label={texts.home.title}>
+        {titleLines.map((line, index) => (
+          <span key={line} className="ln">
+            <span>
+              {line}
+              {index === titleLines.length - 1 ? (
+                <>
+                  {' '}
+                  <span className="hit">{titleHit}</span>
+                </>
+              ) : (
+                ' '
+              )}
+            </span>
+          </span>
+        ))}
+      </h1>
+      <p className="lead fade-in">{texts.home.subtitle}</p>
+      <div className="hero-actions fade-in">
         <ButtonLink to="/projects" variant="main">
           {texts.home.seeProjects}
-          <ArrowRight aria-hidden="true" size={20} strokeWidth={1.5} className="glass-arrow shrink-0" />
+          <ArrowIcon />
         </ButtonLink>
         <ButtonLink to="/about#experience" variant="secondary">
           {texts.home.readCv}
         </ButtonLink>
-      </motion.div>
+      </div>
     </div>
   )
 }

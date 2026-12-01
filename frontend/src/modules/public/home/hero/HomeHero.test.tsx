@@ -21,9 +21,9 @@ it('shows subtitle and both actions', () => {
   expect(screen.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/about#experience')
 })
 
-it('shows the complete copy without the old stone image or canvas in static mode', () => {
+it('shows the complete copy without a scroll scene or canvas', () => {
   renderRoute('/')
-  const hero = document.querySelector('[data-hero="static"]')!
+  const hero = document.querySelector('[data-hero="entrance"]')!
   expect(hero.querySelector('img')).toBeNull()
   expect(hero.querySelector('canvas')).toBeNull()
 })

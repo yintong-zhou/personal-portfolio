@@ -51,6 +51,7 @@ export function toProject(repo: GithubRepo): Project {
     slug: ownerOf(repo) === siteOwner ? repo.name : `${ownerOf(repo)}/${repo.name}`,
     title: repo.name,
     summary: repo.description?.trim() ?? '',
+    language: repo.language?.trim() || null,
     technologies: [...new Set(repo.topics.map((topic) => topic.trim()).filter(Boolean))].slice(0, 6),
     repoUrl: normaliseHttpUrl(repo.html_url),
     siteUrl: normaliseHttpUrl(repo.homepage),

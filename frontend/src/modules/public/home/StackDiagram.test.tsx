@@ -35,7 +35,7 @@ it('keeps the diagram readable when IntersectionObserver is unavailable', () => 
   try {
     render(<StackDiagram />)
     expect(screen.getByRole('figure', { name: texts.home.stack.summary })).toBeVisible()
-    expect(screen.getByText(texts.home.stack.frontEnd.detail)).toBeVisible()
+    for (const chip of texts.home.stack.frontEnd.detail.split(', ')) expect(screen.getByText(chip)).toBeVisible()
     expect(screen.getByText('External APIs')).toBeVisible()
   } finally {
     window.IntersectionObserver = observer

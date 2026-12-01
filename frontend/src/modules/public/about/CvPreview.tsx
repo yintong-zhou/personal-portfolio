@@ -11,7 +11,7 @@ function CvSheetEntry({ title, org, date, bullets }: CvEntry) {
     <div className="cv-sheet-entry">
       <p className="cv-sheet-entry-title">
         <strong>{title}</strong>
-        <span className="cv-sheet-entry-date type-label">{date}</span>
+        <span className="cv-sheet-entry-date mono">{date}</span>
       </p>
       <p className="cv-sheet-entry-org">{org}</p>
       {!!bullets?.length && (
@@ -48,13 +48,13 @@ function CvSheet() {
   return (
     <article className="cv-sheet">
       <header className="cv-sheet-header">
-        <h2 className="type-h1">{texts.owner.name}</h2>
+        <h2 className="cv-name">{texts.owner.name}</h2>
         <p className="cv-sheet-role">{cvContent.role}</p>
-        <p className="cv-sheet-contacts type-small flex flex-wrap">
+        <p className="cv-sheet-contacts flex flex-wrap">
           <span>
             <button
               type="button"
-              className="link min-h-11 text-left"
+              className="link min-h-11 text-left font-sans"
               aria-label={sheet.copyEmail(site.email)}
               onClick={copyEmail}
             >
@@ -71,11 +71,11 @@ function CvSheet() {
         </p>
       </header>
       <section>
-        <h3 className="type-h3">{sheet.headings.summary}</h3>
+        <h3 className="cv-heading">{sheet.headings.summary}</h3>
         <p>{cvContent.summary}</p>
       </section>
       <section>
-        <h3 className="type-h3">{sheet.headings.skills}</h3>
+        <h3 className="cv-heading">{sheet.headings.skills}</h3>
         <ul>
           {cvContent.skills.map(({ label, value }) => (
             <li key={label}>
@@ -90,7 +90,7 @@ function CvSheet() {
         { heading: sheet.headings.education, entries: cvContent.education },
       ].map(({ heading, entries }) => (
         <section key={heading}>
-          <h3 className="type-h3">{heading}</h3>
+          <h3 className="cv-heading">{heading}</h3>
           {entries.map((entry) => (
             <CvSheetEntry key={entry.title} {...entry} />
           ))}
@@ -101,7 +101,7 @@ function CvSheet() {
         { heading: sheet.headings.languages, items: cvContent.languages },
       ].map(({ heading, items }) => (
         <section key={heading}>
-          <h3 className="type-h3">{heading}</h3>
+          <h3 className="cv-heading">{heading}</h3>
           <ul>
             {items.map((item) => (
               <li key={item}>{item}</li>
@@ -146,7 +146,7 @@ export function CvPreview() {
           }}
         >
           <div className="cv-toolbar">
-            <h2 id={titleId} className="sr-only sm:not-sr-only">
+            <h2 id={titleId} className="cv-title sr-only sm:not-sr-only">
               {texts.cv.sheet.title}
             </h2>
             <div className="ml-auto flex items-center gap-2">
@@ -156,7 +156,7 @@ export function CvPreview() {
               </a>
               <button
                 type="button"
-                className="cv-close glass-secondary"
+                className="cv-close btn-ghost"
                 aria-label={texts.cv.sheet.close}
                 onClick={() => dialogRef.current?.close()}
               >

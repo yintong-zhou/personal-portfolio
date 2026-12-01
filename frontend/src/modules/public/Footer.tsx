@@ -1,46 +1,80 @@
-import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowIcon } from '../../shared/components/ArrowIcon'
+import { Sparkle } from '../../shared/components/Decor'
+import { SectionTag } from '../../shared/components/SectionTag'
 import { buttonClass } from '../../shared/components/buttonStyles'
-import { Container } from '../../shared/components/Container'
 import { site } from '../../shared/site'
 import { texts } from '../../shared/texts'
 
-const links = [
-  { href: site.githubUrl, label: texts.footer.github },
-  { href: site.linkedinUrl, label: texts.footer.linkedin },
+const pageLinks = [
+  { to: '/', label: texts.nav.home },
+  { to: '/about', label: texts.nav.about },
+  { to: '/projects', label: texts.nav.projects },
 ]
 
+// The closing band (reached by the Contact link in the navigation) and the black footer. Both appear on every page.
 export function Footer() {
   return (
-    <footer id="contact" className="bg-background">
-      <Container>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-16 pb-8">
-          <a href={`mailto:${site.email}`} className={buttonClass('main')}>
+    <>
+      <section id="contact" aria-labelledby="contact-title" className="contact">
+        <div className="lattice" aria-hidden="true" />
+        <Sparkle top="16%" left="82%" size={46} />
+        <Sparkle top="70%" left="70%" size={24} delay={1} fill="var(--color-background)" />
+        <span className="zh zh-big rr" lang="zh-Hans" aria-hidden="true">
+          合作
+        </span>
+        <div className="wrap">
+          <SectionTag>{texts.contact.tag}</SectionTag>
+          <h2 id="contact-title" className="rv">
+            {texts.contact.titleStart} <span className="hit">{texts.contact.titleHit}</span>
+          </h2>
+          <p className="copy rv">
+            {texts.contact.copy} {texts.closing.line}
+          </p>
+          <a href={`mailto:${site.email}`} className={`${buttonClass('main')} rv`}>
             {texts.closing.action}
-            <ArrowRight aria-hidden="true" size={20} strokeWidth={1.5} className="glass-arrow shrink-0" />
+            <ArrowIcon />
           </a>
-          <p className="type-body text-muted-foreground">{texts.closing.line}</p>
         </div>
-        <div className="flex flex-col gap-4 pb-12 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-6">
-          <div>
-            <p className="font-medium">{texts.owner.name}</p>
-            <p className="type-small mt-2 text-muted-foreground">
+      </section>
+      <footer className="foot">
+        <div className="wrap">
+          <div className="footer-identity">
+            <img src="/brand/logos/svg/yintong-mark-white.svg" alt="" width="40" height="40" />
+            <div>
+            <p className="mono line">
+              © {new Date().getFullYear()} {texts.owner.name} · {texts.footer.continued} ·{' '}
+              <span className="zh" lang="zh-Hans">
+                未完待续
+              </span>
+            </p>
+            <p className="mono line">
               {texts.owner.role} · {texts.owner.location}
             </p>
+            </div>
           </div>
-          <ul className="flex flex-wrap gap-4">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className="link inline-flex min-h-11 min-w-11 items-center">
+          <ul>
+            {pageLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} viewTransition className="nl">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
+            <li>
+              <a href={site.githubUrl} className="nl">
+                {texts.footer.github}
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedinUrl} className="nl">
+                {texts.footer.linkedin}
+              </a>
+            </li>
           </ul>
-          <p className="type-small w-full text-muted-foreground">
-            © {new Date().getFullYear()} {texts.owner.name} · {texts.footer.trademarks}
-          </p>
+          <small className="mono">{texts.footer.trademarks}</small>
         </div>
-      </Container>
-    </footer>
+      </footer>
+    </>
   )
 }

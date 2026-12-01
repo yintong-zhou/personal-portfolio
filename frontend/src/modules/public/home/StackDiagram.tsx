@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import dotnet from '../../../assets/icons/dotnet.svg'
 import javascript from '../../../assets/icons/javascript.svg'
@@ -5,7 +6,6 @@ import sqlServer from '../../../assets/icons/microsoft-sql-server.svg'
 import oracle from '../../../assets/icons/oracle.svg'
 import postgresql from '../../../assets/icons/postgresql.svg'
 import { texts } from '../../../shared/texts'
-import styles from './StackDiagram.module.css'
 
 const dataLogos: Record<string, string> = {
   Oracle: oracle,
@@ -13,9 +13,23 @@ const dataLogos: Record<string, string> = {
   PostgreSQL: postgresql,
 }
 
+function Chips({ detail }: { detail: string }) {
+  return (
+    <ul className="chips" style={{ gap: 10 }}>
+      {detail.split(', ').map((name) => (
+        <li key={name} className="chip">
+          {name}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function StackDiagram() {
   const figureRef = useRef<HTMLElement>(null)
+  const { frontEnd, backend, data, services, summary } = texts.home.stack
 
+  // The packets on the connectors only travel while the diagram is on screen.
   useEffect(() => {
     const figure = figureRef.current
     if (!figure || typeof IntersectionObserver === 'undefined') return
@@ -27,69 +41,41 @@ export function StackDiagram() {
   }, [])
 
   return (
-    <figure
-      ref={figureRef}
-      aria-label={texts.home.stack.summary}
-      className={`${styles.diagram} rounded-lg bg-muted p-6 sm:p-12`}
-    >
-      <div className="rounded-md bg-card p-6">
-        <div className={styles.node}>
+    <figure ref={figureRef} aria-label={summary} className="panel m-0">
+      <div className="lattice" aria-hidden="true" style={{ position: 'absolute', inset: 0, opacity: 0.07 }} />
+      <div className="stk">
+        <div className="sc rl">
           <img src={javascript} alt="" width={28} height={28} />
-          <div>
-            <h3 className="type-h3">{texts.home.stack.frontEnd.label}</h3>
-            <p className="type-body mt-2 text-muted-foreground">{texts.home.stack.frontEnd.detail}</p>
-          </div>
+          <h3>{frontEnd.label}</h3>
+          <Chips detail={frontEnd.detail} />
         </div>
-      </div>
-      <div className={`${styles.backend} rounded-md bg-card p-6`}>
-        <span className={styles.connection} aria-hidden="true" />
-        <div className={styles.node}>
+        <div className="cn" aria-hidden="true" />
+        <div className="sc rv">
           <img src={dotnet} alt="" width={28} height={28} />
-          <div>
-            <h3 className="type-h3">{texts.home.stack.backend.label}</h3>
-            <p className="type-body mt-2 text-muted-foreground">{texts.home.stack.backend.detail}</p>
-          </div>
+          <h3>{backend.label}</h3>
+          <Chips detail={backend.detail} />
         </div>
-        <span className={`${styles.connection} ${styles.output}`} aria-hidden="true" />
-      </div>
-      <div className={styles.destinations}>
-        <h3 className={`${styles.groupTitle} type-label pb-2 text-muted-foreground`}>
-          <span className={styles.connection} aria-hidden="true" />
-          {texts.home.stack.data.label}
-        </h3>
-        <ul className={styles.tools}>
-          {texts.home.stack.data.items.map((name, index) => (
-            <li key={name} className={`${styles.target} ${index === 0 ? styles.firstTarget : ''}`}>
-              <span className={styles.branch} aria-hidden="true">
-                <span className={styles.connection} />
-              </span>
-              <div className={`${styles.tool} rounded-md bg-card p-4`}>
+        <div className="cn" aria-hidden="true" />
+        <div className="dcol">
+          <h3 className="mono dl">{data.label}</h3>
+          <ul>
+            {data.items.map((name) => (
+              <li key={name} className="dt rr">
                 {dataLogos[name] && <img src={dataLogos[name]} alt="" width={28} height={28} />}
-                <span className="type-body">{name}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <h3 className={`${styles.servicesTitle} type-label text-muted-foreground`}>
-          <span className={styles.connection} aria-hidden="true" />
-          <span className={styles.trunk} aria-hidden="true" />
-          {texts.home.stack.services.label}
-        </h3>
-        <ul className={styles.tools}>
-          {texts.home.stack.services.items.map((name, index) => (
-            <li
-              key={name}
-              className={`${styles.target} ${index === texts.home.stack.services.items.length - 1 ? styles.lastTarget : ''}`}
-            >
-              <span className={styles.branch} aria-hidden="true">
-                <span className={styles.connection} />
-              </span>
-              <div className={`${styles.tool} rounded-md bg-card p-4`}>
-                <span className="type-body">{name}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+                {name}
+              </li>
+            ))}
+          </ul>
+          <h3 className="mono dl second">{services.label}</h3>
+          <ul>
+            {services.items.map((name) => (
+              <li key={name} className="dt rr">
+                <ArrowUpRight aria-hidden="true" size={28} strokeWidth={2.6} color="var(--color-accent)" className="shrink-0" />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </figure>
   )
