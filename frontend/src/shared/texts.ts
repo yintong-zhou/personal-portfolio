@@ -1,14 +1,22 @@
 // Every fixed interface text and the site copy. Copy comes verbatim from PROFILE.md.
 export const texts = {
   owner: { name: 'Yintong Zhou', role: 'Fullstack .NET Software Developer', location: 'Milan' },
-  nav: { projects: 'Projects', about: 'About', skip: 'Skip to content' },
+  nav: { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact', skip: 'Skip to content' },
   home: {
     title: 'I build enterprise web apps & services in .NET',
     subtitle:
       'Thousands of people use them every day. I write the C# and ASP.NET backend, the SQL data layer and the JavaScript front end, then connect it all to external services.',
+    // The title split over three lines of the hero; the last word sits on a jade label.
+    eyebrow: 'Fullstack .NET developer · Milan',
+    titleLines: ['I build enterprise', 'web apps & services', 'in'],
+    titleHit: '.NET',
+    scroll: 'Scroll',
     seeProjects: 'See projects',
     readCv: 'Read my CV',
-    scrollHint: 'Drag to turn it · Scroll to dive in',
+    marquee: ['Portfolio', 'C# and ASP.NET', 'Oracle and SQL Server', 'Milan'],
+    backgroundTag: '01 // Background',
+    statement: 'I use C# and .NET at work. In my own projects, I use AI to try out different stacks and architectures.',
+    stackTag: '02 // Stack',
     stackTitle: 'The stack, and what it connects to',
     stack: {
       frontEnd: { label: 'Frontend', detail: 'HTML, CSS, Bootstrap, JavaScript, jQuery' },
@@ -18,8 +26,15 @@ export const texts = {
       summary:
         'The frontend calls the C# backend, which reads Oracle, SQL Server and PostgreSQL and connects to external APIs.',
     },
-    previewTitle: 'Projects',
+    previewTag: '03 // Chapters',
+    previewTitle: 'Recent projects',
     previewAll: 'See all projects',
+  },
+  contact: {
+    tag: 'End // Contact',
+    titleStart: 'Ready for the',
+    titleHit: 'next chapter?',
+    copy: 'Write a few lines about what you have in mind.',
   },
   closing: {
     line: "I'm based in Milan.",
@@ -27,11 +42,31 @@ export const texts = {
   },
   projects: {
     title: 'Projects',
+    tag: 'GitHub',
+    lead: 'Public repositories from my GitHub profile, refreshed every day.',
+    featuredTag: '01 // Featured',
+    featured: (n: number) => `Featured ${String(n).padStart(2, '0')}`,
+    archiveTag: '02 // Archive',
+    archiveTitle: 'More projects',
+    count: (n: number) => `${n} ${n === 1 ? 'project' : 'projects'}`,
+    filterLabel: 'Filter projects by language',
+    all: 'All',
+    other: 'Other',
+    showMore: (n: number) => `Show ${n} more`,
+    showLess: 'Show less',
+    viewRepo: 'View on GitHub',
+    openSite: 'Open the site',
     empty: 'No projects published yet.',
     newTab: '(opens in a new tab)',
   },
   about: {
     title: 'About',
+    tag: 'About',
+    profileTag: '00 // Profile',
+    skillsTag: '01 // Abilities',
+    skillsTitle: 'Tools I reach for',
+    experienceTag: '02 // Story so far',
+    experienceTitle: "Where I've worked",
     heading: 'Fullstack .NET software developer',
     paragraphs: [
       "I'm a fullstack developer based in Milan. I've been building and maintaining enterprise web applications for 8+ years on the Microsoft .NET stack.",
@@ -70,6 +105,7 @@ export const texts = {
   footer: {
     github: 'GitHub',
     linkedin: 'LinkedIn',
+    continued: 'To be continued',
     trademarks: 'Product names and logos are trademarks of their owners.',
   },
   notFound: { title: 'Page not found', back: 'Back to home' },

@@ -59,7 +59,7 @@ describe('toProject', () => {
   it('maps repository fields and preserves name casing', () => {
     expect(toProject(repo)).toEqual({
       slug: 'NZT-48', title: 'NZT-48', summary: 'A project',
-      technologies: ['react'], repoUrl: repo.html_url,
+      language: 'TypeScript', technologies: ['react'], repoUrl: repo.html_url,
       siteUrl: null, logoUrl: null,
     })
   })

@@ -106,6 +106,6 @@ it('keeps the bio available when experience fails to load', async () => {
   vi.spyOn(publicApi, 'getExperiences').mockRejectedValue(new Error('network'))
   renderRoute('/about')
   expect(await screen.findByRole('alert')).toHaveTextContent(texts.errors.load)
-  expect(screen.getByRole('heading', { name: texts.cv.experience })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: texts.about.experienceTitle })).toBeInTheDocument()
   expect(screen.getByText(texts.about.paragraphs[0])).toBeInTheDocument()
 })

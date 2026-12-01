@@ -1,47 +1,58 @@
-import type { CSSProperties } from 'react'
-import type { Project } from '../../../shared/api/types'
 import { useProjects } from '../../../shared/api/queries'
 import { Container } from '../../../shared/components/Container'
+import { HeroBackdrop } from '../../../shared/components/Decor'
 import { QueryBoundary } from '../../../shared/components/QueryBoundary'
+import { SectionTag } from '../../../shared/components/SectionTag'
 import { texts } from '../../../shared/texts'
-import { ProjectCard } from './ProjectCard'
-import { projectGridLayout } from './projectGridLayout'
+import { FeaturedCard } from './FeaturedCard'
+import { ProjectArchive } from './ProjectArchive'
 
-export function ProjectGrid({ projects, tone = 'muted', heading = 'h3', entrance = false }: {
-  projects: Project[]
-  tone?: 'muted' | 'card'
-  heading?: 'h2' | 'h3'
-  // Tiles rise one after another on load (capped, so a long list does not wait). Off where the grid sits below the fold.
-  entrance?: boolean
-}) {
-  return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
-      {projects.map((project, index) => {
-        const layout = projectGridLayout(projects.length, index)
-        return (
-          <li
-            key={project.slug}
-            className={`min-w-0 ${entrance ? 'enter' : ''} ${layout.tabletSpan === 2 ? 'sm:col-span-2' : 'sm:col-span-1'} ${layout.desktopSpan === 6 ? 'lg:col-span-12' : layout.desktopSpan === 3 ? 'lg:col-span-6' : 'lg:col-span-4'}`}
-            style={entrance ? ({ '--enter-i': Math.min(index, 5) + 1 } as CSSProperties) : undefined}
-          >
-            <ProjectCard project={project} tone={tone} horizontal={layout.horizontal} heading={heading} />
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
+const FEATURED = 2
 
 export function ProjectsPage() {
+  const projects = useProjects()
   return (
-    <section className="page-pad">
-      <Container>
-        <title>{`${texts.projects.title} · ${texts.owner.name}`}</title>
-        <h1 className="type-h1 enter mb-8 sm:mb-12">{texts.projects.title}</h1>
-        <QueryBoundary query={useProjects()} emptyText={texts.projects.empty}>
-          {(projects) => <ProjectGrid projects={projects} heading="h2" entrance />}
-        </QueryBoundary>
-      </Container>
-    </section>
+    <>
+      <title>{`${texts.projects.title} · ${texts.owner.name}`}</title>
+      <section className="page-hero">
+        <HeroBackdrop vertical="作品集" seal="作" />
+        <Container>
+          <p className="mono pop" style={{ fontSize: 13 }}>
+            <span className="tag accent">
+              <b>{texts.projects.tag}</b>
+            </span>
+          </p>
+          <h1 className="h-page">{texts.projects.title}</h1>
+          <p className="lead fade-in">{texts.projects.lead}</p>
+        </Container>
+      </section>
+      <QueryBoundary padded query={projects} emptyText={texts.projects.empty}>
+        {(items) => (
+          <>
+            <section style={{ padding: '90px 0 60px' }}>
+              <Container>
+                <div className="stack-col" style={{ gap: 56 }}>
+                  <SectionTag>{texts.projects.featuredTag}</SectionTag>
+                  <div className="pc-list">
+                    {items.slice(0, FEATURED).map((project, index) => (
+                      <FeaturedCard key={project.slug} project={project} index={index} />
+                    ))}
+                  </div>
+                </div>
+              </Container>
+            </section>
+            {items.length > FEATURED && (
+              <section className="muted-band" style={{ padding: '80px 0 200px', borderTop: 'var(--ink)' }}>
+                <Container>
+                  <div className="stack-col" style={{ gap: 40 }}>
+                    <ProjectArchive projects={items.slice(FEATURED)} startNumber={FEATURED + 1} />
+                  </div>
+                </Container>
+              </section>
+            )}
+          </>
+        )}
+      </QueryBoundary>
+    </>
   )
 }

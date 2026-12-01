@@ -4,6 +4,7 @@ export interface Project {
   title: string
   summary: string
   technologies: string[]
+  language?: string | null // primary language of the repository; the Projects page filters by it
   repoUrl: string | null
   siteUrl: string | null
   logoUrl: string | null // a same-site path to a logo stored in the build, never a third-party URL
