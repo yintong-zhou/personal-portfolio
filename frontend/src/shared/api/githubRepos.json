@@ -1,28 +1,5 @@
 [
   {
-    "name": "ark",
-    "full_name": "yintong-zhou/ark",
-    "description": "Ark - Where agents work together.",
-    "language": "TypeScript",
-    "topics": [
-      "agents",
-      "agents-skills",
-      "agentskills",
-      "ai",
-      "claude",
-      "claude-code",
-      "codex",
-      "orchestrator",
-      "skills",
-      "skills-management"
-    ],
-    "html_url": "https://github.com/yintong-zhou/ark",
-    "homepage": "https://ark-agents.vercel.app",
-    "logo": "/project-logos/ark.ico",
-    "fork": false,
-    "archived": false
-  },
-  {
     "name": "getstead",
     "full_name": "yintong-zhou/getstead",
     "description": "Stead - your money, steady",
@@ -49,21 +26,45 @@
     "archived": false
   },
   {
-    "name": "ilovestock",
-    "full_name": "yintong-zhou/ilovestock",
-    "description": "It combines fundamental analysis, to judge whether a company is worth owning, with technical analysis, to judge whether now is a moment of possible growth",
-    "language": "Python",
+    "name": "ark",
+    "full_name": "yintong-zhou/ark",
+    "description": "Ark - Where agents work together.",
+    "language": "TypeScript",
     "topics": [
+      "agents",
+      "agents-skills",
+      "agentskills",
+      "ai",
+      "claude",
       "claude-code",
-      "fundamental-analysis",
-      "investment",
-      "stock-analysis",
-      "stock-market",
-      "technical-analysis"
+      "codex",
+      "orchestrator",
+      "skills",
+      "skills-management"
     ],
-    "html_url": "https://github.com/yintong-zhou/ilovestock",
-    "homepage": "https://ilovestock.vercel.app",
-    "logo": "/project-logos/ilovestock.png",
+    "html_url": "https://github.com/yintong-zhou/ark",
+    "homepage": "https://ark-agents.vercel.app",
+    "logo": "/project-logos/ark.ico",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "notify-flow",
+    "full_name": "yintong-zhou/notify-flow",
+    "description": "Email Sender API, deploy in your Free Cloudflare Accont to user like a service",
+    "language": "TypeScript",
+    "topics": [
+      "automation",
+      "cloudflare",
+      "cloudflare-workers",
+      "email",
+      "email-automation",
+      "email-sender",
+      "email-templates"
+    ],
+    "html_url": "https://github.com/yintong-zhou/notify-flow",
+    "homepage": "notify-flow-docs.pages.dev",
+    "logo": null,
     "fork": false,
     "archived": false
   },
@@ -95,22 +96,21 @@
     "archived": false
   },
   {
-    "name": "notify-flow",
-    "full_name": "yintong-zhou/notify-flow",
-    "description": "Email Sender API, deploy in your Free Cloudflare Accont to user like a service",
-    "language": "TypeScript",
+    "name": "ilovestock",
+    "full_name": "yintong-zhou/ilovestock",
+    "description": "It combines fundamental analysis, to judge whether a company is worth owning, with technical analysis, to judge whether now is a moment of possible growth",
+    "language": "Python",
     "topics": [
-      "automation",
-      "cloudflare",
-      "cloudflare-workers",
-      "email",
-      "email-automation",
-      "email-sender",
-      "email-templates"
+      "claude-code",
+      "fundamental-analysis",
+      "investment",
+      "stock-analysis",
+      "stock-market",
+      "technical-analysis"
     ],
-    "html_url": "https://github.com/yintong-zhou/notify-flow",
-    "homepage": "notify-flow-docs.pages.dev",
-    "logo": null,
+    "html_url": "https://github.com/yintong-zhou/ilovestock",
+    "homepage": "https://ilovestock.vercel.app",
+    "logo": "/project-logos/ilovestock.png",
     "fork": false,
     "archived": false
   },
