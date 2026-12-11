@@ -1,5 +1,31 @@
 [
   {
+    "name": "getstead",
+    "full_name": "yintong-zhou/getstead",
+    "description": "Stead - your money, steady",
+    "language": "TypeScript",
+    "topics": [
+      "budgeting",
+      "budgeting-app",
+      "budgeting-software",
+      "claude",
+      "claude-code",
+      "codex",
+      "investment",
+      "investment-analysis",
+      "investment-management",
+      "investment-portfolio",
+      "money-manager",
+      "money-movement",
+      "money-tracker"
+    ],
+    "html_url": "https://github.com/yintong-zhou/getstead",
+    "homepage": "https://getstead-finance.vercel.app",
+    "logo": "/project-logos/getstead.png",
+    "fork": false,
+    "archived": false
+  },
+  {
     "name": "personal-portfolio",
     "full_name": "yintong-zhou/personal-portfolio",
     "description": "Personal portfolio",
@@ -46,32 +72,6 @@
     "html_url": "https://github.com/yintong-zhou/ark",
     "homepage": "https://ark-agents.vercel.app",
     "logo": "/project-logos/ark.ico",
-    "fork": false,
-    "archived": false
-  },
-  {
-    "name": "getstead",
-    "full_name": "yintong-zhou/getstead",
-    "description": "Stead - your money, steady",
-    "language": "TypeScript",
-    "topics": [
-      "budgeting",
-      "budgeting-app",
-      "budgeting-software",
-      "claude",
-      "claude-code",
-      "codex",
-      "investment",
-      "investment-analysis",
-      "investment-management",
-      "investment-portfolio",
-      "money-manager",
-      "money-movement",
-      "money-tracker"
-    ],
-    "html_url": "https://github.com/yintong-zhou/getstead",
-    "homepage": "https://getstead-finance.vercel.app",
-    "logo": "/project-logos/getstead.png",
     "fork": false,
     "archived": false
   },
