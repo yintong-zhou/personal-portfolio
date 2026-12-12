@@ -1,5 +1,24 @@
 [
   {
+    "name": "ilovestock",
+    "full_name": "yintong-zhou/ilovestock",
+    "description": "It combines fundamental analysis, to judge whether a company is worth owning, with technical analysis, to judge whether now is a moment of possible growth",
+    "language": "Python",
+    "topics": [
+      "claude-code",
+      "fundamental-analysis",
+      "investment",
+      "stock-analysis",
+      "stock-market",
+      "technical-analysis"
+    ],
+    "html_url": "https://github.com/yintong-zhou/ilovestock",
+    "homepage": "https://ilovestock.vercel.app",
+    "logo": "/project-logos/ilovestock.png",
+    "fork": false,
+    "archived": false
+  },
+  {
     "name": "getstead",
     "full_name": "yintong-zhou/getstead",
     "description": "Stead - your money, steady",
@@ -22,6 +41,28 @@
     "html_url": "https://github.com/yintong-zhou/getstead",
     "homepage": "https://getstead-finance.vercel.app",
     "logo": "/project-logos/getstead.png",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "loresync",
+    "full_name": "yintong-zhou/loresync",
+    "description": "Keeping track of manga, manhwa and manhua",
+    "language": "TypeScript",
+    "topics": [
+      "anime",
+      "claude-code",
+      "manga",
+      "manhua",
+      "manwha",
+      "reading-tracker",
+      "supabase",
+      "tracker-application",
+      "vercel"
+    ],
+    "html_url": "https://github.com/yintong-zhou/loresync",
+    "homepage": "https://lore-sync.vercel.app",
+    "logo": "/project-logos/loresync.png",
     "fork": false,
     "archived": false
   },
@@ -96,25 +137,6 @@
     "archived": false
   },
   {
-    "name": "ilovestock",
-    "full_name": "yintong-zhou/ilovestock",
-    "description": "It combines fundamental analysis, to judge whether a company is worth owning, with technical analysis, to judge whether now is a moment of possible growth",
-    "language": "Python",
-    "topics": [
-      "claude-code",
-      "fundamental-analysis",
-      "investment",
-      "stock-analysis",
-      "stock-market",
-      "technical-analysis"
-    ],
-    "html_url": "https://github.com/yintong-zhou/ilovestock",
-    "homepage": "https://ilovestock.vercel.app",
-    "logo": "/project-logos/ilovestock.png",
-    "fork": false,
-    "archived": false
-  },
-  {
     "name": "subsmate",
     "full_name": "ICPN/subsmate",
     "description": "Subs Management for NoProfits Orgs",
@@ -163,28 +185,6 @@
     "html_url": "https://github.com/yintong-zhou/yintong-zhou.github.io",
     "homepage": "https://yintong-zhou.github.io/",
     "logo": null,
-    "fork": false,
-    "archived": false
-  },
-  {
-    "name": "loresync",
-    "full_name": "yintong-zhou/loresync",
-    "description": "Keeping track of manga, manhwa and manhua",
-    "language": "TypeScript",
-    "topics": [
-      "anime",
-      "claude-code",
-      "manga",
-      "manhua",
-      "manwha",
-      "reading-tracker",
-      "supabase",
-      "tracker-application",
-      "vercel"
-    ],
-    "html_url": "https://github.com/yintong-zhou/loresync",
-    "homepage": "https://lore-sync.vercel.app",
-    "logo": "/project-logos/loresync.png",
     "fork": false,
     "archived": false
   },
