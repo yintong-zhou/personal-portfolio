@@ -1,20 +1,44 @@
 [
   {
-    "name": "ilovestock",
-    "full_name": "yintong-zhou/ilovestock",
-    "description": "It combines fundamental analysis, to judge whether a company is worth owning, with technical analysis, to judge whether now is a moment of possible growth",
-    "language": "Python",
+    "name": "getstead",
+    "full_name": "yintong-zhou/getstead",
+    "description": "Stead - your money, steady",
+    "language": "TypeScript",
     "topics": [
+      "budgeting",
+      "budgeting-app",
+      "budgeting-software",
+      "claude",
       "claude-code",
-      "fundamental-analysis",
+      "codex",
       "investment",
-      "stock-analysis",
-      "stock-market",
-      "technical-analysis"
+      "investment-analysis",
+      "investment-management",
+      "investment-portfolio",
+      "money-manager",
+      "money-movement",
+      "money-tracker"
     ],
-    "html_url": "https://github.com/yintong-zhou/ilovestock",
-    "homepage": "https://ilovestock.vercel.app",
-    "logo": "/project-logos/ilovestock.png",
+    "html_url": "https://github.com/yintong-zhou/getstead",
+    "homepage": "https://getstead-finance.vercel.app",
+    "logo": "/project-logos/getstead.png",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "subsmate",
+    "full_name": "ICPN/subsmate",
+    "description": "Subs Management for NoProfits Orgs",
+    "language": "TypeScript",
+    "topics": [
+      "mongodb",
+      "noprofits",
+      "subs",
+      "tracking"
+    ],
+    "html_url": "https://github.com/ICPN/subsmate",
+    "homepage": "https://subsmate.vercel.app",
+    "logo": "/project-logos/icpn--subsmate.png",
     "fork": false,
     "archived": false
   },
@@ -46,28 +70,21 @@
     "archived": false
   },
   {
-    "name": "getstead",
-    "full_name": "yintong-zhou/getstead",
-    "description": "Stead - your money, steady",
-    "language": "TypeScript",
+    "name": "ilovestock",
+    "full_name": "yintong-zhou/ilovestock",
+    "description": "It combines fundamental analysis, to judge whether a company is worth owning, with technical analysis, to judge whether now is a moment of possible growth",
+    "language": "Python",
     "topics": [
-      "budgeting",
-      "budgeting-app",
-      "budgeting-software",
-      "claude",
       "claude-code",
-      "codex",
+      "fundamental-analysis",
       "investment",
-      "investment-analysis",
-      "investment-management",
-      "investment-portfolio",
-      "money-manager",
-      "money-movement",
-      "money-tracker"
+      "stock-analysis",
+      "stock-market",
+      "technical-analysis"
     ],
-    "html_url": "https://github.com/yintong-zhou/getstead",
-    "homepage": "https://getstead-finance.vercel.app",
-    "logo": "/project-logos/getstead.png",
+    "html_url": "https://github.com/yintong-zhou/ilovestock",
+    "homepage": "https://ilovestock.vercel.app",
+    "logo": "/project-logos/ilovestock.png",
     "fork": false,
     "archived": false
   },
@@ -133,23 +150,6 @@
     "html_url": "https://github.com/yintong-zhou/notify-flow",
     "homepage": "notify-flow-docs.pages.dev",
     "logo": null,
-    "fork": false,
-    "archived": false
-  },
-  {
-    "name": "subsmate",
-    "full_name": "ICPN/subsmate",
-    "description": "Subs Management for NoProfits Orgs",
-    "language": "TypeScript",
-    "topics": [
-      "mongodb",
-      "noprofits",
-      "subs",
-      "tracking"
-    ],
-    "html_url": "https://github.com/ICPN/subsmate",
-    "homepage": "https://subsmate.vercel.app",
-    "logo": "/project-logos/icpn--subsmate.png",
     "fork": false,
     "archived": false
   },
