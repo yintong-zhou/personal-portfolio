@@ -1,5 +1,28 @@
 [
   {
+    "name": "ark",
+    "full_name": "yintong-zhou/ark",
+    "description": "Ark - Where agents work together.",
+    "language": "TypeScript",
+    "topics": [
+      "agents",
+      "agents-skills",
+      "agentskills",
+      "ai",
+      "claude",
+      "claude-code",
+      "codex",
+      "orchestrator",
+      "skills",
+      "skills-management"
+    ],
+    "html_url": "https://github.com/yintong-zhou/ark",
+    "homepage": "https://ark-agents.vercel.app",
+    "logo": "/project-logos/ark.ico",
+    "fork": false,
+    "archived": false
+  },
+  {
     "name": "getstead",
     "full_name": "yintong-zhou/getstead",
     "description": "Stead - your money, steady",
@@ -22,52 +45,6 @@
     "html_url": "https://github.com/yintong-zhou/getstead",
     "homepage": "https://getstead-finance.vercel.app",
     "logo": "/project-logos/getstead.png",
-    "fork": false,
-    "archived": false
-  },
-  {
-    "name": "faixabjj",
-    "full_name": "yintong-zhou/faixabjj",
-    "description": "BJJ Belt Progress Tracker",
-    "language": "TypeScript",
-    "topics": [
-      "belts",
-      "bjj",
-      "brazilian-jiu-jitsu",
-      "graduation",
-      "ibjjf",
-      "jiu-jitsu",
-      "jiujitsu",
-      "promotion",
-      "tracker-app",
-      "tracker-application"
-    ],
-    "html_url": "https://github.com/yintong-zhou/faixabjj",
-    "homepage": "https://faixabjj.vercel.app",
-    "logo": "/project-logos/faixabjj.png",
-    "fork": false,
-    "archived": false
-  },
-  {
-    "name": "ark",
-    "full_name": "yintong-zhou/ark",
-    "description": "Ark - Where agents work together.",
-    "language": "TypeScript",
-    "topics": [
-      "agents",
-      "agents-skills",
-      "agentskills",
-      "ai",
-      "claude",
-      "claude-code",
-      "codex",
-      "orchestrator",
-      "skills",
-      "skills-management"
-    ],
-    "html_url": "https://github.com/yintong-zhou/ark",
-    "homepage": "https://ark-agents.vercel.app",
-    "logo": "/project-logos/ark.ico",
     "fork": false,
     "archived": false
   },
@@ -95,6 +72,29 @@
     "html_url": "https://github.com/yintong-zhou/personal-portfolio",
     "homepage": "https://personal-portfolio.jjservice.workers.dev/",
     "logo": null,
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "faixabjj",
+    "full_name": "yintong-zhou/faixabjj",
+    "description": "BJJ Belt Progress Tracker",
+    "language": "TypeScript",
+    "topics": [
+      "belts",
+      "bjj",
+      "brazilian-jiu-jitsu",
+      "graduation",
+      "ibjjf",
+      "jiu-jitsu",
+      "jiujitsu",
+      "promotion",
+      "tracker-app",
+      "tracker-application"
+    ],
+    "html_url": "https://github.com/yintong-zhou/faixabjj",
+    "homepage": "https://faixabjj.vercel.app",
+    "logo": "/project-logos/faixabjj.png",
     "fork": false,
     "archived": false
   },
