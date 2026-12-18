@@ -1,24 +1,25 @@
 [
   {
-    "name": "ark",
-    "full_name": "yintong-zhou/ark",
-    "description": "Ark - Where agents work together.",
+    "name": "socialith-os",
+    "full_name": "yintong-zhou/socialith-os",
+    "description": null,
     "language": "TypeScript",
-    "topics": [
-      "agents",
-      "agents-skills",
-      "agentskills",
-      "ai",
-      "claude",
-      "claude-code",
-      "codex",
-      "orchestrator",
-      "skills",
-      "skills-management"
-    ],
-    "html_url": "https://github.com/yintong-zhou/ark",
-    "homepage": "https://ark-agents.vercel.app",
-    "logo": "/project-logos/ark.ico",
+    "topics": [],
+    "html_url": "https://github.com/yintong-zhou/socialith-os",
+    "homepage": null,
+    "logo": "/project-logos/socialith-os.png",
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "socialith-os-sha256-old",
+    "full_name": "yintong-zhou/socialith-os-sha256-old",
+    "description": null,
+    "language": "TypeScript",
+    "topics": [],
+    "html_url": "https://github.com/yintong-zhou/socialith-os-sha256-old",
+    "homepage": null,
+    "logo": "/project-logos/socialith-os-sha256-old.png",
     "fork": false,
     "archived": false
   },
@@ -72,6 +73,29 @@
     "html_url": "https://github.com/yintong-zhou/personal-portfolio",
     "homepage": "https://personal-portfolio.jjservice.workers.dev/",
     "logo": null,
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "ark",
+    "full_name": "yintong-zhou/ark",
+    "description": "Ark - Where agents work together.",
+    "language": "TypeScript",
+    "topics": [
+      "agents",
+      "agents-skills",
+      "agentskills",
+      "ai",
+      "claude",
+      "claude-code",
+      "codex",
+      "orchestrator",
+      "skills",
+      "skills-management"
+    ],
+    "html_url": "https://github.com/yintong-zhou/ark",
+    "homepage": "https://ark-agents.vercel.app",
+    "logo": "/project-logos/ark.ico",
     "fork": false,
     "archived": false
   },
