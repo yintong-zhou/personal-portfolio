@@ -2,11 +2,19 @@
   {
     "name": "socialith-os",
     "full_name": "yintong-zhou/socialith-os",
-    "description": null,
+    "description": "Research, strategy, content production, publishing, analytics and community work happen in one workspace",
     "language": "TypeScript",
-    "topics": [],
+    "topics": [
+      "agents",
+      "ai",
+      "content-automation",
+      "content-creation",
+      "content-management",
+      "social",
+      "viral"
+    ],
     "html_url": "https://github.com/yintong-zhou/socialith-os",
-    "homepage": null,
+    "homepage": "",
     "logo": "/project-logos/socialith-os.png",
     "fork": false,
     "archived": false
