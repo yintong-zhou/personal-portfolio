@@ -47,18 +47,6 @@
     "archived": false
   },
   {
-    "name": "socialith-os-sha256-old",
-    "full_name": "yintong-zhou/socialith-os-sha256-old",
-    "description": null,
-    "language": "TypeScript",
-    "topics": [],
-    "html_url": "https://github.com/yintong-zhou/socialith-os-sha256-old",
-    "homepage": null,
-    "logo": "/project-logos/socialith-os-sha256-old.png",
-    "fork": false,
-    "archived": false
-  },
-  {
     "name": "getstead",
     "full_name": "yintong-zhou/getstead",
     "description": "Stead - your money, steady",
