@@ -20,6 +20,29 @@
     "archived": false
   },
   {
+    "name": "ark",
+    "full_name": "yintong-zhou/ark",
+    "description": "Ark - Where agents work together.",
+    "language": "TypeScript",
+    "topics": [
+      "agents",
+      "agents-skills",
+      "agentskills",
+      "ai",
+      "claude",
+      "claude-code",
+      "codex",
+      "orchestrator",
+      "skills",
+      "skills-management"
+    ],
+    "html_url": "https://github.com/yintong-zhou/ark",
+    "homepage": "https://ark-agents.vercel.app",
+    "logo": "/project-logos/ark.ico",
+    "fork": false,
+    "archived": false
+  },
+  {
     "name": "personal-portfolio",
     "full_name": "yintong-zhou/personal-portfolio",
     "description": "Personal portfolio",
@@ -69,29 +92,6 @@
     "html_url": "https://github.com/yintong-zhou/getstead",
     "homepage": "https://getstead-finance.vercel.app",
     "logo": "/project-logos/getstead.png",
-    "fork": false,
-    "archived": false
-  },
-  {
-    "name": "ark",
-    "full_name": "yintong-zhou/ark",
-    "description": "Ark - Where agents work together.",
-    "language": "TypeScript",
-    "topics": [
-      "agents",
-      "agents-skills",
-      "agentskills",
-      "ai",
-      "claude",
-      "claude-code",
-      "codex",
-      "orchestrator",
-      "skills",
-      "skills-management"
-    ],
-    "html_url": "https://github.com/yintong-zhou/ark",
-    "homepage": "https://ark-agents.vercel.app",
-    "logo": "/project-logos/ark.ico",
     "fork": false,
     "archived": false
   },
