@@ -1,25 +1,5 @@
 [
   {
-    "name": "socialith-os",
-    "full_name": "yintong-zhou/socialith-os",
-    "description": "Research, strategy, content production, publishing, analytics and community work happen in one workspace",
-    "language": "TypeScript",
-    "topics": [
-      "agents",
-      "ai",
-      "content-automation",
-      "content-creation",
-      "content-management",
-      "social",
-      "viral"
-    ],
-    "html_url": "https://github.com/yintong-zhou/socialith-os",
-    "homepage": "",
-    "logo": "/project-logos/socialith-os.png",
-    "fork": false,
-    "archived": false
-  },
-  {
     "name": "ark",
     "full_name": "yintong-zhou/ark",
     "description": "Ark - Where agents work together.",
@@ -66,6 +46,26 @@
     "html_url": "https://github.com/yintong-zhou/personal-portfolio",
     "homepage": "https://personal-portfolio.jjservice.workers.dev/",
     "logo": null,
+    "fork": false,
+    "archived": false
+  },
+  {
+    "name": "socialith-os",
+    "full_name": "yintong-zhou/socialith-os",
+    "description": "Research, strategy, content production, publishing, analytics and community work happen in one workspace",
+    "language": "TypeScript",
+    "topics": [
+      "agents",
+      "ai",
+      "content-automation",
+      "content-creation",
+      "content-management",
+      "social",
+      "viral"
+    ],
+    "html_url": "https://github.com/yintong-zhou/socialith-os",
+    "homepage": "",
+    "logo": "/project-logos/socialith-os.png",
     "fork": false,
     "archived": false
   },
